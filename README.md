@@ -19,23 +19,21 @@
 
 문장 분류에 사용한 **4개 범주**는 LDA와 별도로 정한 기준입니다. 예를 들어 ‘베란다에 상추 모종을 심었어요’는 주거 환경 키워드 1개와 텃밭 키워드 2개가 일치해 텃밭으로 분류합니다. 같은 키워드는 한 번만 세며 동점이면 사전 순서상 첫 범주를 선택합니다. 일치하는 단어가 없으면 미분류로 남깁니다.
 
-## 예시 실행
+## 실행 방법
 
-Python 3.11 환경에서 저장소 루트를 기준으로 실행합니다. 예시 CSV는 새로 만든 소량의 가상 데이터입니다. 포트폴리오의 수치를 재현하거나 토픽 수를 결정하기에는 표본이 작습니다.
+Python 3.11 환경에서 저장소 루트에 `title`, `body`, `comment` 열이 있는 `posts.csv`를 준비합니다.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-cp -n examples/posts.csv posts.csv
 python clean_posts.py
 python classify_sentences.py
 ```
 
-LDA는 별도 입력을 사용합니다. 직접 준비한 데이터를 쓰려면 문서마다 한 행씩 `Mecab_token` 열에 공백으로 구분한 단어를 넣습니다. 전처리 스크립트는 형태소 분석을 수행하지 않습니다.
+LDA 분석에는 `tokens_종인.csv`를 별도로 준비합니다. 문서마다 한 행씩 `Mecab_token` 열에 공백으로 구분한 단어를 넣습니다. 전처리 스크립트는 형태소 분석을 수행하지 않습니다.
 
 ```bash
-cp -n examples/tokens_종인.csv .
 python lda_topics.py
 ```
 
